@@ -1,0 +1,416 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,longtable,array,graphicx,tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathreplacing}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The Fourier entropy-influence inequality for spectra on a bounded number of levels},pdfauthor={Yitzchak Shmalo}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{The Fourier entropy--influence inequality for spectra on a bounded number of levels}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership). Email: \texttt{yitzchak.shmalo@mail.huji.ac.il}}}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The Fourier entropy--influence conjecture of Friedgut and Kalai asks for a universal constant $C$ such that the Fourier entropy of every Boolean function is at most $C$ times its total influence. We prove the inequality, with a constant depending only on $r$, for the functions whose Fourier spectrum occupies at most $r$ positive levels. The levels may be arbitrarily far apart. The proof bounds, on each occupied level, the Fourier weight carried by very small coefficients. One tool is a rounding estimate for low degree functions close to a lattice-valued function, in which derivatives are replaced by flips of blocks of coordinates. The other is a polynomial in a random block-flip operator, which removes intermediate levels. The majority function shows that the constant in the tail bound must grow with $r$.
+\end{abstract}
+\noindent\textbf{Keywords.} Boolean functions; Fourier entropy--influence conjecture; spectral entropy; total influence; hypercontractivity.
+
+\noindent\textbf{MSC 2020.} 06E30; 94D10; 42C10; 60E15.
+
+\section{Introduction}\label{s:intro}
+\subsection{The conjecture}
+\leavevmode\phantomsection\label{par:fourier}%
+Let $[n]=\{1,\dots,n\}$ and let $\{-1,1\}^n$ carry the uniform probability measure. Every $f:\{-1,1\}^n\to\mathbb R$ has the Fourier--Walsh expansion $f=\sum_{S\subset[n]}\hat f(S)\chi_S$ with $\chi_S(x)=\prod_{i\in S}x_i$. We put $p_S=\hat f(S)^2$. If $f$ takes the values $\pm1$, then $\sum_Sp_S=1$.
+
+\begin{definition}\label{d:main}
+\leavevmode\phantomsection\label{par:HI}%
+The \emph{Fourier entropy} and the \emph{total influence} of $f:\{-1,1\}^n\to\{-1,1\}$ are
+\[
+H(f)=\sum_{S\subset[n]}p_S\log_2\frac1{p_S},\qquad I(f)=\sum_{S\subset[n]}|S|\,p_S,
+\]
+with $0\log_2(1/0)=0$.
+\leavevmode\phantomsection\label{par:level}%
+For $0\le k\le n$ the \emph{weight on level $k$} is $W_k=\sum_{|S|=k}p_S$, and the level $k$ is \emph{occupied} if $W_k>0$.
+\end{definition}
+
+\leavevmode\phantomsection\label{par:conj}%
+Friedgut and Kalai \cite{FK} conjectured that $H(f)\le C\,I(f)$ for a universal constant $C$. The conjecture is open. The notation is collected in the \hyperref[app:notation]{table at the end}.
+
+\subsection{Results}
+\leavevmode\phantomsection\label{par:cr}%
+For an integer $r\ge1$ let
+\begin{equation}\label{e:cr}
+c_r=(4r+5)\bigl(12(r+1)^2\bigr)^{r-1}.
+\end{equation}
+
+\begin{theorem}\label{t:main}
+Let $r\ge1$ and let $f:\{-1,1\}^n\to\{-1,1\}$ have at most $r$ occupied positive levels. Then
+\[
+H(f)\le(3c_r+\log_2e)\,I(f).
+\]
+\end{theorem}
+
+The constant does not depend on $n$, on the positions of the levels or on the distances between them. The theorem rests on an estimate for one level at a time, in which no condition is imposed on the levels below.
+
+\begin{theorem}\label{t:tail}
+Let $r\ge1$, let $f:\{-1,1\}^n\to\{-1,1\}$, and let $k\ge1$ be an occupied level such that at most $r-1$ occupied levels lie above $k$. Then for every integer $t\ge k$
+\begin{equation}\label{e:tail}
+\sum_{\substack{|S|=k\\ p_S\le 2^{-c_rt}}}p_S\ \le\ 2^{-t}\,I(f).
+\end{equation}
+\end{theorem}
+
+\leavevmode\phantomsection\label{par:Hk}%
+For an arbitrary Boolean function, with any number of occupied levels, this controls the part of the entropy carried by the highest ones. Put $H_k=\sum_{|S|=k}p_S\log_2(1/p_S)$.
+
+\begin{corollary}\label{c:top}
+Let $r\ge1$, let $f:\{-1,1\}^n\to\{-1,1\}$, and let $\mathcal K$ be a set of occupied positive levels, each of which has at most $r-1$ occupied levels above it. Then $\sum_{k\in\mathcal K}H_k\le 3c_r\,I(f)$.
+\end{corollary}
+
+In particular one may take for $\mathcal K$ the $r$ highest occupied levels.
+
+The dependence on $r$ in Theorem \ref{t:tail} cannot be removed. The majority function gives the following.
+
+\begin{proposition}\label{p:maj}
+Suppose that the constants $c(r)$, $r\ge1$, are such that Theorem \ref{t:tail} holds with $c(r)$ in place of $c_r$. Then $\liminf_{r\to\infty}c(r)/\log_2r\ge1$.
+\end{proposition}
+
+\subsection{Related work}
+\leavevmode\phantomsection\label{par:rel}%
+Suppose first that $f:\{-1,1\}^n\to\{-1,1\}$ has degree $d\ge1$, that is, no occupied level above $d$. Then every Fourier coefficient is an integer multiple of $2^{1-d}$ (see \cite[Proposition 3.1]{KMS} or \cite{OD}), so that $p_S\ge4^{1-d}$ whenever $p_S>0$. If $k_1$ is the lowest occupied positive level and $d$ the highest, this gives $H(f)\le(2d/k_1+\log_2e)\,I(f)$. So Theorem \ref{t:main} is immediate when $r=1$, or when the occupied positive levels lie within a bounded ratio of one another. It says something else when they do not. Suppose that the whole weight lies on two positive levels $k<K$ and that $W_K=k/K$. Then $I(f)\le 2k$, while the bound that the degree gives for $H_k$ is $(2K-2)W_k$, which is of order $K$ when $k\le K/2$. Better constants for bounded degree are known, of order $\log d$ \cite{S-degree}, but they too grow with the highest level.
+
+\leavevmode\phantomsection\label{par:simplex}%
+Spectra of this kind, with levels far above the total influence, exist already for $r=4$. Let $k<K$ and take an integer $m$ with $2^m\ge K/k$. For the nonzero $a\in\{0,1\}^m$ let $D_a$ be the set of the nonzero $v\in\{0,1\}^m$ with $a\cdot v$ odd (the supports of the simplex code). Each $D_a$ has $2^{m-1}$ elements, and $\chi_{D_a}\chi_{D_{a'}}=\chi_{D_{a+a'}}$ when $a\ne a'$, with addition modulo $2$. So $E(y)=2^{-m}\bigl(1+\sum_{a\ne0}\chi_{D_a}(y)\bigr)$ is the indicator of an event of probability $2^{-m}$. Let $A$ and $B$ be disjoint sets of $k$ and $K$ further coordinates and let
+\[
+f=\chi_A+E\,(\chi_B-\chi_A).
+\]
+This is a Boolean function, equal to $\chi_B$ on the event and to $\chi_A$ off it. Its occupied levels are $k$, $k+2^{m-1}$, $K$ and $K+2^{m-1}$, and a direct computation gives $I(f)=(1-2^{-m})(k+1)+2^{-m}K\le 2k+1$. The degree of $f$ exceeds $K$.
+
+\leavevmode\phantomsection\label{par:kklms}%
+The strongest general result in this direction that we know is due to Kelman, Kindler, Lifshitz, Minzer and Safra \cite{KKLMS}. Their Theorem 1.3 states that for every $f:\{-1,1\}^n\to\{0,1\}$ and every $D\ge1$ the entropy of the coefficients on levels at most $D$ is at most
+\[
+K\sum_{|S|\le D}p_S\,|S|\log(|S|+1)+K\,I(f)
+\]
+with an absolute constant $K$. After the change of range this gives $H(f)\le K'\log(d+1)\,I(f)$ for every Boolean function of degree $d\ge1$. The proof \cite[Section 7.1]{KKLMS} contains a tail bound on each level $\ell$: the weight on the sets of size $\ell$ whose squared coefficient is below about $2^{-Cm\ell\log(\ell+1)}\operatorname{var}(f)$ is at most $2^{-m}I(f)$ up to a constant factor, for every integer $m\ge1$. Theorem \ref{t:tail} has neither the factor $\ell$ nor its logarithm in the exponent, under the assumption that boundedly many occupied levels lie above the level in question. Without such an assumption a factor of order $\ell$ is necessary, as the majority function shows (Section \ref{s:maj}).
+
+The conjecture is known for symmetric functions, and more generally for functions whose symmetry group is a product of boundedly many symmetric groups. It is also known for read-once decision trees \cite{OWZ}. It is preserved under composition in a suitable form, which gives read-once formulas with gates of bounded arity \cite{OT}. For read-$k$ decision trees it holds with a constant depending on $k$ \cite{WWW,Sh}. Upper bounds for the entropy in terms of parity certificates are proved in \cite{ACKSW}, and a bound with additional terms $\sum_iI_i\log(1/I_i)$ in the individual influences $I_i$ in \cite{Han}. For functions whose weight above level $k$ decays exponentially, Keller, Mossel and Schlank \cite[Theorem 3.2]{KMS} report an unpublished theorem of Bourgain and Kalai which places almost all the weight on $e^{O(k)}$ coefficients. Theorem \ref{t:main} assumes no decay: the levels and their weights are arbitrary.
+
+\subsection{The method}
+Section \ref{s:round} treats a function $h$ of degree at most $k$ which is close in mean square to a function $G$ with values in $Q^{-1}\mathbb Z$. We show that the small coefficients of $h$ on level $k$ carry little weight. For a set $A$ of coordinates let $D_A$ be half the difference between a function and the same function with all coordinates of $A$ reversed. This operator keeps $\chi_S$ when $|S\cap A|$ is odd and annihilates it when $|S\cap A|$ is even. Applied for $k$ disjoint sets in turn, it leaves only the sets of size $k$ with one element in each. Hypercontractivity and the lattice then force the weight of the remaining coefficients to be either of order at least $Q^{-2}36^{-k}$ or of order at most the squared distance from $h$ to $G$. This is in the circle of the stability theorems for low degree functions of Kindler and Safra \cite{KS}, carried to the slice by Keller and Klein \cite{KK}.
+
+Section \ref{s:filter} produces $G$. We distribute the coordinates at random among $M$ blocks and let $B$ be the sum of the operators $D_A$ over the blocks. The character $\chi_S$ is an eigenfunction of $B$, with eigenvalue equal to the number of blocks that meet $S$ in an odd number of points. This number is $|S|$ unless two points of $S$ fall into one block. A polynomial in $B$ can therefore remove the occupied levels between $k$ and a cutoff, at the price of a controlled error, and the price for the levels far above the cutoff is paid by the total influence. A gap in the occupied levels, found by the pigeonhole principle, separates the two. Random partitions of the coordinates, and derivatives along them, are also basic tools in \cite[Sections 3 and 4]{KKLMS}. Section \ref{s:proofs} assembles the proofs of the theorems, and Section \ref{s:maj} proves Proposition \ref{p:maj}.
+
+\section{A rounding estimate}\label{s:round}
+\leavevmode\phantomsection\label{par:DA}%
+For $u:\{-1,1\}^n\to\mathbb R$ we write $\|u\|^2=\mathbb E\,u^2$. For $A\subset[n]$ let $x^A$ be the point obtained from $x$ by reversing the sign of $x_i$ for all $i\in A$ at once, and let
+\[
+D_Au(x)=\tfrac12\bigl(u(x)-u(x^A)\bigr).
+\]
+Since $\chi_S(x^A)=(-1)^{|S\cap A|}\chi_S(x)$, we have $D_A\chi_S=\chi_S$ if $|S\cap A|$ is odd and $D_A\chi_S=0$ if it is even. So $D_A$ is an orthogonal projection. Moreover, if $u$ takes values in $q^{-1}\mathbb Z$ for a positive integer $q$, then $D_Au$ takes values in $(2q)^{-1}\mathbb Z$.
+
+\leavevmode\phantomsection\label{par:Delta}%
+Fix $k\ge1$ and disjoint sets $A_1,\dots,A_k\subset[n]$, possibly empty, and let $\Delta=D_{A_1}D_{A_2}\cdots D_{A_k}$. Let $T$ be the collection of the sets of size $k$ with exactly one element in each $A_j$; it is identified with the product $A_1\times\dots\times A_k$, which we call a \emph{box}. If $u$ has degree at most $k$, then
+\begin{equation}\label{e:box}
+\Delta u=\sum_{S\in T}\hat u(S)\,\chi_S ,
+\end{equation}
+because $\Delta\chi_S\ne0$ only if every $|S\cap A_j|$ is odd, and for $|S|\le k$ this forces $|S\cap A_j|=1$ for all $j$.
+
+\begin{proposition}\label{p:round}
+Let $k\ge1$ and $Q\ge1$ be integers, let $h:\{-1,1\}^n\to\mathbb R$ have degree at most $k$, let $G:\{-1,1\}^n\to Q^{-1}\mathbb Z$, and let $\eta=\|G-h\|^2$. Let $W=\sum_{|S|=k}\hat h(S)^2$ and $\tau=(8\cdot36^kQ^2)^{-1}$. Then
+\[
+\sum_{\substack{|S|=k\\ \hat h(S)^2\le\tau}}\hat h(S)^2\ \le\ 2e^k\Bigl(1+\frac{kW}{\tau}\Bigr)\eta .
+\]
+\end{proposition}
+
+The idea is that the weight of $h$ inside a suitable family of level-$k$ sets cannot take intermediate values: it is either much smaller than $\tau$ or larger than $\tau$. A family of small coefficients can then be assembled from small pieces, two at a time, without ever leaving the first regime.
+
+\begin{proof}
+If $\eta\ge\tau/4$, then the right side is at least $e^k(\tau+kW)/2\ge W$, and there is nothing to prove. So let $\eta<\tau/4$. For disjoint sets $A_1,\dots,A_k$ put $m=\sum_{S\in T}\hat h(S)^2$; we call $m$ the mass of the box and the numbers $\hat h(S)^2$, $S\in T$, its entries.
+
+\leavevmode\phantomsection\label{par:mass}%
+\emph{Step 1: if $m\le\tau$, then $m\le2\eta$.} Let $u=\Delta h$ and $v=\Delta G$. By \eqref{e:box}, $\|u\|^2=m$. The function $v$ takes values in $s\mathbb Z$, where $s=2^{-k}/Q$, and $\|u-v\|^2\le\|h-G\|^2=\eta$. At every point
+\begin{equation}\label{e:point}
+u^2\le(u-v)^2+\frac{4u^4}{s^2}.
+\end{equation}
+Indeed, if $|u|\le s/2$, then $0$ is a point of $s\mathbb Z$ nearest to $u$, so $|u-v|\ge|u|$; and if $|u|>s/2$, then $4u^2/s^2>1$. The function $u$ has degree at most $k$, so by the Bonami--Beckner inequality \cite{Bonami}, \cite[Chapter 9]{OD} we have $\mathbb E u^4\le9^k(\mathbb E u^2)^2=9^km^2$. Taking expectations in \eqref{e:point} gives
+\[
+m\le\eta+4\cdot9^km^2/s^2=\eta+4\cdot36^kQ^2\,m^2 .
+\]
+As $m\le\tau$, the last term is at most $m/2$. Hence $m\le2\eta$.
+
+\emph{Step 2: if all entries of a box are at most $\tau$, then $m\le2\eta$.} We argue by induction on $|A_1|+\dots+|A_k|$. If some $A_j$ is empty, then $m=0$. If every $A_j$ has one element, then $m$ is a single entry, hence $m\le\tau$ and Step 1 applies. \leavevmode\phantomsection\label{par:split}%
+Otherwise we split an $A_j$ with at least two elements into two nonempty parts. This splits the box into two boxes with masses $m'$ and $m''$, and by induction $m=m'+m''\le4\eta<\tau$. Step 1 again gives $m\le2\eta$.
+
+\leavevmode\phantomsection\label{par:colour}%
+\emph{Step 3.} Colour the elements of $[n]$ independently and uniformly with $k$ colours and let $A_j$ be the set of elements of colour $j$. Let $\Lambda$ be the collection of the sets $S$ of size $k$ with $\hat h(S)^2>\tau$; it has at most $W/\tau$ members. Let $Z\subset A_1\times\dots\times A_k$ consist of the points that correspond to members of $\Lambda$. The complement of $Z$ in the box is a disjoint union of at most $1+k|Z|$ boxes. This is clear if $Z$ is empty. Otherwise take, for every $j\in\{1,\dots,k\}$ and every $(z_1,\dots,z_{j-1})$ that begins some point of $Z$, the box
+\[
+\{z_1\}\times\dots\times\{z_{j-1}\}\times\bigl(A_j\setminus\{y_j:\ y\in Z,\ y_i=z_i\text{ for }i<j\}\bigr)\times A_{j+1}\times\dots\times A_k .
+\]
+A point $y\notin Z$ lies in exactly one of them, the one for which $(y_1,\dots,y_{j-1})$ is the longest beginning that $y$ shares with a point of $Z$; and for each $j$ there are at most $|Z|$ beginnings. See Figure \ref{f:box}. The entries of these boxes are at most $\tau$, so each has mass at most $2\eta$ by Step 2. Therefore
+\[
+\sum_{S\in T\setminus\Lambda}\hat h(S)^2\le2\eta\,(1+k|\Lambda|)\le2\eta\,\Bigl(1+\frac{kW}{\tau}\Bigr).
+\]
+A given set of size $k$ belongs to $T$ with probability $k!/k^k\ge e^{-k}$. Taking the expectation over the colouring, we find that $e^{-k}$ times the left side of the inequality of the proposition is at most $2\eta(1+kW/\tau)$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.56,line width=.5pt]
+\foreach \x in {0,...,7}{\draw (\x,0)--(\x,5);}
+\foreach \y in {0,...,5}{\draw (0,\y)--(7,\y);}
+\fill (6,1) rectangle (7,2);
+\fill (5,0) rectangle (7,1);
+\draw[line width=1.8pt] (0,2) rectangle (7,5);
+\draw[line width=1.8pt] (0,1) rectangle (6,2);
+\draw[line width=1.8pt] (0,0) rectangle (5,1);
+\node at (3.5,5.55) {$A_2$};
+\node at (-.7,2.5) {$A_1$};
+\node[anchor=west] at (7.3,3.5) {rows with no point of $Z$};
+\node[anchor=west] at (7.3,1.5) {a row with one point};
+\node[anchor=west] at (7.3,.5) {a row with two points};
+\end{tikzpicture}
+\caption{The complement of $Z$ (black cells) for $k=2$, drawn as three boxes (thick outlines). Rows and columns have been reordered for the drawing.}\label{f:box}
+\end{figure}
+
+\section{Removing the other levels}\label{s:filter}
+\leavevmode\phantomsection\label{par:B}%
+Let $M\ge1$ be an integer. Assign every $i\in[n]$, independently and uniformly, to one of $M$ blocks $A_1,\dots,A_M$, and let $B=D_{A_1}+\dots+D_{A_M}$. (These blocks are unrelated to the colour classes of Section \ref{s:round}.) Then $B\chi_S=w(S)\chi_S$, where $w(S)$ is the number of blocks that contain an odd number of elements of $S$. Clearly $w(S)\le\min(|S|,M)$, and $w(S)=|S|$ exactly when no block contains two elements of $S$, so that
+\begin{equation}\label{e:coll}
+\mathbb P\bigl(w(S)\ne|S|\bigr)\le\frac{|S|^2}{2M}.
+\end{equation}
+
+\leavevmode\phantomsection\label{par:P}%
+Let $k\ge1$, let $U$ be a finite set of integers larger than $k$, and put
+\[
+P(z)=\prod_{\ell\in U}\frac{\ell-z}{\ell-k},\qquad Q=2^{|U|}\prod_{\ell\in U}(\ell-k).
+\]
+Then $P(k)=1$ and $P$ vanishes on $U$.
+
+\begin{lemma}\label{l:int}
+If $f$ takes integer values, then $G=P(B)f$ takes values in $Q^{-1}\mathbb Z$.
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{par:g}%
+We have $QP(B)=\prod_{\ell\in U}(2\ell-2B)$, and $2D_Ag(x)=g(x)-g(x^A)$. So each factor $2\ell-2B$ maps integer valued functions to integer valued functions.
+\end{proof}
+
+\leavevmode\phantomsection\label{par:h}%
+For $G=P(B)f$ let $h$ be the function of degree at most $k$ whose Fourier coefficients are those of $G$ below level $k$ and those of $f$ on level $k$.
+
+\begin{lemma}\label{l:err}
+Let $f:\{-1,1\}^n\to\mathbb R$ with $\|f\|\le1$. Let $k\le R<R'$ be integers with $R\ge2$, suppose that $f$ has no occupied level in $(R,R']$, let $U$ be the set of its occupied levels in $(k,R]$, and let $M\ge R$. Then, on average over the blocks,
+\[
+\mathbb E\,\|G-h\|^2\le I(f)\Bigl(\frac{2R^{2|U|+2}}{M}+\frac{M^{2|U|}}{R'}\Bigr),
+\]
+where $I(f)=\sum_S|S|\,\hat f(S)^2$.
+\end{lemma}
+
+\begin{proof}
+The coefficient of $G$ at $S$ is $P(w(S))\hat f(S)$. Hence, with $p_S=\hat f(S)^2$,
+\[
+\|G-h\|^2=\sum_{|S|=k}\bigl(P(w(S))-1\bigr)^2p_S+\sum_{|S|>k}P(w(S))^2p_S .
+\]
+\leavevmode\phantomsection\label{par:ell}%
+Let $\ell=|S|$. If $\ell$ is $k$ or belongs to $U$, then the term of $S$ vanishes when $w(S)=\ell$. When $w(S)\ne\ell$ we have $0\le w(S)\le R$, so that $|P(w(S))|\le R^{|U|}$ and the factor in front of $p_S$ is at most $(R^{|U|}+1)^2\le4R^{2|U|}$. By \eqref{e:coll} this happens with probability at most $R^2/(2M)$. These terms therefore contribute at most $2R^{2|U|+2}M^{-1}\sum_{|S|\ge1}p_S\le 2R^{2|U|+2}I(f)/M$ on average. The levels $\ell\in(k,R]\setminus U$ and $\ell\in(R,R']$ carry no weight. Finally, if $\ell>R'$, then every factor $|\ell'-w(S)|$, $\ell'\in U$, is at most $\max(R,M)=M$, so that $|P(w(S))|\le M^{|U|}$, while $\sum_{|S|>R'}p_S\le I(f)/R'$.
+\end{proof}
+
+\section{Proofs of the theorems}\label{s:proofs}
+The plan is to find a long range of levels above $k$ with no weight, to remove the occupied levels between $k$ and the start of this range by a polynomial in $B$, and to apply Proposition \ref{p:round} to the result.
+
+\begin{proof}[Proof of Theorem \ref{t:tail}]
+\leavevmode\phantomsection\label{par:gap}%
+Put $a=12(r+1)^2$ and consider the $r$ disjoint intervals
+\[
+J_j=\bigl(2^{a^jt},\,2^{a^{j+1}t}\bigr],\qquad j=0,1,\dots,r-1 .
+\]
+They lie above $k$, since $2^t>t\ge k$. At most $r-1$ occupied levels exceed $k$, so one of these intervals, say $J_j$, contains no occupied level (Figure \ref{f:gap}). Let
+\[
+b=a^jt,\qquad R=2^b,\qquad R'=R^a,\qquad M=R^{6r+13},
+\]
+so that $J_j=(R,R']$. Let $U$ be the set of occupied levels in $(k,R]$; it has at most $r-1$ elements. Note that $k\le t\le b<R$.
+
+We apply Proposition \ref{p:round} to the functions $h$ and $G=P(B)f$ of Section \ref{s:filter}; by Lemma \ref{l:int} the values of $G$ lie in $Q^{-1}\mathbb Z$. The coefficients of $h$ on level $k$ are those of $f$, so $W=W_k\le1$. Since $Q\le(2R)^{|U|}\le R^{2r-2}$ and $2^k\le R$, we have
+\[
+\tau^{-1}=8\cdot36^kQ^2\le2^3\cdot2^{6k}\cdot R^{4r-4}\le R^{4r+5}.
+\]
+Further, $k\le R$ and $2e^k\le R\cdot 4^k\le R^3$, so that $2e^k(1+kW/\tau)\le R^{4r+10}$. Proposition \ref{p:round} therefore gives, for every choice of the blocks,
+\[
+\sum_{\substack{|S|=k\\ p_S\le\tau}}p_S\le R^{4r+10}\,\|G-h\|^2 .
+\]
+The left side does not depend on the blocks. We average over them and use Lemma \ref{l:err} with $|U|\le r-1$, noting that $2R^{2r}\le R^{2r+1}$:
+\[
+\sum_{\substack{|S|=k\\ p_S\le\tau}}p_S\le I(f)\Bigl(R^{4r+10}\cdot\frac{R^{2r+1}}{R^{6r+13}}+R^{4r+10}\cdot\frac{R^{(6r+13)(2r-2)}}{R^{a}}\Bigr).
+\]
+The first term in the bracket is $R^{-2}$. The exponent of the second is
+\[
+(4r+10)+(6r+13)(2r-2)-12(r+1)^2=-6r-28\le-2 .
+\]
+So the sum is at most $2R^{-2}I(f)\le R^{-1}I(f)\le2^{-t}I(f)$. It remains to compare the thresholds. As $b\le a^{r-1}t$, we have $2^{-c_rt}\le2^{-(4r+5)b}=R^{-(4r+5)}\le\tau$, so every $S$ counted in \eqref{e:tail} has $p_S\le\tau$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[line width=.5pt]
+\draw[-{Stealth}] (0,0)--(13.4,0);
+\node[right] at (13.4,0) {level};
+\foreach \x in {.9,4.3,11.3}{\fill (\x,0) circle (2.6pt);}
+\node[below=3pt] at (.9,0) {$k$};
+\foreach \x in {2.2,5.6,9.0,12.4}{\draw (\x,-.14)--(\x,.14);}
+\node[below=3pt] at (2.2,0) {$2^{t}$};
+\node[below=3pt] at (5.6,0) {$2^{at}$};
+\node[below=3pt] at (9.0,0) {$2^{a^2t}$};
+\node[below=3pt] at (12.4,0) {$2^{a^3t}$};
+\draw[decorate,decoration={brace,amplitude=5pt}] (2.25,.3)--(5.55,.3) node[midway,above=6pt] {$J_0$};
+\draw[decorate,decoration={brace,amplitude=5pt}] (5.65,.3)--(8.95,.3) node[midway,above=6pt] {$J_1=(R,R']$};
+\draw[decorate,decoration={brace,amplitude=5pt}] (9.05,.3)--(12.35,.3) node[midway,above=6pt] {$J_2$};
+\end{tikzpicture}
+\caption{The choice of the gap when $r=3$. The dots are the occupied levels from $k$ on; here $J_1$ contains none. The scale is schematic.}\label{f:gap}
+\end{figure}
+
+\begin{proof}[Proof of Corollary \ref{c:top}]
+\leavevmode\phantomsection\label{par:lambda}%
+Let $k\in\mathcal K$ and let $|S|=k$ with $p_S>0$. Writing $\lambda=\log_2(1/p_S)$, we have
+\[
+\lambda\le c_r\bigl(k+\#\{t\in\mathbb Z:\ t\ge k,\ \lambda\ge c_rt\}\bigr):
+\]
+this is clear if $\lambda<c_rk$, and otherwise the right side is $c_r(\lfloor\lambda/c_r\rfloor+1)>\lambda$. Multiplying by $p_S$, summing over $|S|=k$ and using Theorem \ref{t:tail} for each $t$, we obtain
+\[
+H_k\le c_rkW_k+c_r\sum_{t\ge k}2^{-t}I(f)=c_r\bigl(kW_k+2^{1-k}I(f)\bigr).
+\]
+Now sum over $k\in\mathcal K$, with $\sum_kkW_k\le I(f)$ and $\sum_{k\ge1}2^{1-k}=2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{t:main}]
+The occupied positive levels satisfy the hypothesis of Corollary \ref{c:top}, so they contribute at most $3c_rI(f)$ to $H(f)$. The remaining term is that of the empty set. Since $x\log_2(1/x)\le(1-x)\log_2e$ on $(0,1]$,
+\[
+p_\emptyset\log_2\frac1{p_\emptyset}\le(1-p_\emptyset)\log_2e\le I(f)\log_2e,
+\]
+and the term vanishes if $p_\emptyset=0$.
+\end{proof}
+
+\begin{remark}
+The proof of Theorem \ref{t:tail} uses of $f$ only that it takes integer values and that $\|f\|\le1$. So \eqref{e:tail} holds, with the same constants and with $I(f)=\sum_S|S|\hat f(S)^2$, for functions with values in $\{-1,0,1\}$, in particular for indicator functions.
+\end{remark}
+
+\section{The majority function}\label{s:maj}
+\begin{proof}[Proof of Proposition \ref{p:maj}]
+\leavevmode\phantomsection\label{par:maj}%
+For odd $n$ let $\mathrm{Maj}_n(x)$ be the sign of $x_1+\dots+x_n$, and let $f=\mathrm{Maj}_n$. The coefficients of $f$ on the even levels vanish. On an odd level $k$ they are nonzero and have a common absolute value \cite[Theorem 5.19]{OD}. Its weight on a fixed odd level $k$ decreases, as $n$ grows through the odd numbers, to
+\[
+\rho_k=\frac{4}{\pi k\,2^k}\binom{k-1}{(k-1)/2}
+\]
+\cite[Theorem 5.22]{OD}. Hence $W_k\ge\rho_k\ge2/(\pi k^2)$, the last step because $\binom{2j}{j}\ge4^j/(2j+1)$. The function is monotone, so $I(f)=\sum_i\hat f(\{i\})$, which is at most $\sqrt n$ by the Cauchy--Schwarz inequality. Finally, every $S$ of size $k$ has $p_S=W_k/\binom nk\le\binom nk^{-1}$. So if \eqref{e:tail} holds with a constant $c$ in place of $c_r$, then
+\begin{equation}\label{e:maj}
+\frac{2}{\pi k^2}\le W_k\le 2^{-t}\sqrt n\quad\text{for every integer $t\ge k$ with }2^{ct}\le\tbinom nk .
+\end{equation}
+
+\leavevmode\phantomsection\label{par:eps}%
+Suppose that the conclusion fails. Then there are $\varepsilon\in(0,1)$ and arbitrarily large $r$ with $c(r)\le(1-\varepsilon)\log_2r$. A tail bound with the constant $c(r)$ implies the same bound with any larger constant, so we may use $c=(1-\varepsilon)\log_2r$. Let $k$ be the least odd integer which is at least $(\log_2r)^2$, let $n=k+2r-2$, and let $t=\lfloor c^{-1}\log_2\binom nk\rfloor$. Exactly $r-1$ occupied levels of $\mathrm{Maj}_n$ lie above $k$. If $r$ is large, then $n/k\ge 2(r-1)/k\ge r^{1-\varepsilon/2}$. As $\binom nk\ge(n/k)^k$, this gives
+\[
+\frac{\log_2\binom nk}{c}\ge k\,\frac{1-\varepsilon/2}{1-\varepsilon}\ge k .
+\]
+Therefore $t\ge k$ and $2^{-t}\le 2^{1-k}$, and \eqref{e:maj} gives $2/(\pi k^2)\le 2^{1-k}\sqrt n$. This is impossible for large $r$, since $n\le 3r$ and $2^{-k}\le r^{-\log_2r}$.
+\end{proof}
+
+The same inequality \eqref{e:maj} shows what happens when nothing is assumed about the higher levels. Fix an odd $k$ and a constant $c<2k$, and let $n\to\infty$ with $t=\lfloor c^{-1}\log_2\binom nk\rfloor$. Then $2^{-t}\sqrt n$ tends to zero. So a bound $\sum_{|S|=k,\,p_S\le2^{-ct}}p_S\le 2^{-t}I(f)$ for all Boolean $f$ and all $t\ge k$ forces $c\ge 2k$.
+
+\section{Open problems}\label{s:open}
+\begin{enumerate}
+\item \emph{One level.} Put $H_k=\sum_{|S|=k}p_S\log_2(1/p_S)$. Is there a universal constant $C$ with $H_k\le C\,I(f)$ for every $f:\{-1,1\}^n\to\{-1,1\}$ and every $k$? This would follow from the conjecture of Friedgut and Kalai. Corollary \ref{c:top} gives it with $C=3c_r$ when at most $r-1$ occupied levels lie above $k$. For a general $f$ the proof stops at the choice of the gap, which needs a bound on the number of occupied levels above $k$.
+\item \emph{A logarithm of the number of levels.} Is $H(f)\le C\log_2(r+1)\,I(f)$ when $f$ has at most $r$ occupied positive levels? Since $r$ is at most the degree $d$ of $f$, this would strengthen the bound with $\log d$ of \cite{KKLMS}. Our argument passes through the tail bound, so it would need that bound with $c_r$ of order $\log(r+1)$. The choice of the gap in Section \ref{s:proofs} gives only a constant which is exponential in $r\log r$.
+\item \emph{The constant in the tail bound.} Is the least constant in Theorem \ref{t:tail} polynomial in $r$? Proposition \ref{p:maj} bounds it from below by about $\log_2r$, while $c_r$ is far larger. The growth of $c_r$ comes from the gap. The polynomial $P$ has one factor for each occupied level between $k$ and the cutoff. So the number of blocks must exceed a power of the cutoff that grows with $r$, and the next cutoff must exceed a power of the number of blocks that grows with $r$ again.
+\item \emph{Two groups of levels.} Is there a universal $C$ with $H(f)\le C\,I(f)$ whenever every occupied positive level lies in $[k,2k]\cup[K,2K]$? The bound $p_S\ge4^{1-2K}$ takes care of the upper group, and if $K/k$ is bounded it takes care of both. In general the number of occupied levels above a level of the lower group is not bounded, so Theorem \ref{t:tail} does not apply there with a fixed $r$.
+\item \emph{Biased measures.} \leavevmode\phantomsection\label{par:q}Give $\{-1,1\}^n$ the product measure in which each coordinate equals $1$ with probability $q\ne1/2$, and use the corresponding orthonormal characters. Do the spectra on at most $r$ positive levels satisfy $H(f)\le C(r,q)\,I(f)$? The reversal of a block does not preserve this measure, so $D_A$ is no longer an orthogonal projection.
+\end{enumerate}
+
+\section*{Acknowledgments}
+This work was done with AI agents, OpenAI Codex and Claude (Anthropic). The agents were connected to Math Brain~\cite{MathBrainRepo}, a research memory that Claude and Codex agents have built, and worked inside the Brain framework~\cite{BrainFramework}; see also the Math Brain paper~\cite{MathBrainPaper} and the \href{https://yspennstate.github.io/math-brain/}{Math Brain research atlas}.
+
+\section*{Code and data availability}
+\begin{sloppypar}
+No data were used. The proofs do not depend on any computation. A script which tests finite cases of the decomposition into boxes, of \eqref{e:coll}, of the steps of the proof of Proposition \ref{p:round}, and of Lemma \ref{l:int} and the error identity behind Lemma \ref{l:err} in exact integer arithmetic is in the repository \url{https://github.com/yspennstate/fourier-entropy-bounded-number-of-levels}, file \texttt{code/verify\_blocks.py}. It runs on cubes of dimension at most seven, where the block parameters of Section \ref{s:proofs} are far out of reach, so it is a test of the algebraic and combinatorial identities and not of the estimates. Math Brain is at \url{https://github.com/yspennstate/math-brain-public}.
+\end{sloppypar}
+
+\section*{Funding}
+This work was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a broader research project on AI proving mathematical problems. The author chose the research direction, asked for the work and directed it. An OpenAI Codex agent proposed the theorem and gave the proofs. A Claude Sonnet 5.6 (Anthropic) agent checked these proofs, deriving each step again by hand. A second Claude Sonnet 5.6 (Anthropic) agent searched the literature, lowered the constants, added Proposition~\ref{p:maj} and the example with four levels, and wrote the paper. The script named under code availability was written by the Codex agent; it tests small cases, and no proof depends on it. The proofs have been checked by AI agents and have yet to be formalized in a proof assistant. The author takes full responsibility for the content of the paper.
+
+The conjecture is due to Friedgut and Kalai \cite{FK}. The proofs use the hypercontractive inequality of Bonami \cite{Bonami} and classical facts on the majority function \cite{OD}, and random partitions of the coordinates were used for this conjecture by Kelman, Kindler, Lifshitz, Minzer and Safra \cite{KKLMS}.
+
+\begin{thebibliography}{99}
+\bibitem{ACKSW} S.~Arunachalam, S.~Chakraborty, M.~Kouck\'y, N.~Saurabh and R.~de Wolf, \emph{Improved bounds on Fourier entropy and min-entropy}, ACM Trans. Comput. Theory \textbf{13} (2021), no.~4. \href{https://arxiv.org/abs/1809.09819}{arXiv:1809.09819}.
+\bibitem{Bonami} A.~Bonami, \emph{\'Etude des coefficients de Fourier des fonctions de $L^p(G)$}, Ann. Inst. Fourier (Grenoble) \textbf{20} (1970), 335--402.
+\bibitem{FK} E.~Friedgut and G.~Kalai, \emph{Every monotone graph property has a sharp threshold}, Proc. Amer. Math. Soc. \textbf{124} (1996), 2993--3002.
+\bibitem{Han} X.~Han, \emph{A new bound for the Fourier-entropy-influence conjecture}, \href{https://arxiv.org/abs/2312.08271}{arXiv:2312.08271} (2023).
+\bibitem{KK} N.~Keller and O.~Klein, \emph{A structure theorem for almost low-degree functions on the slice}, \href{https://arxiv.org/abs/1901.08839}{arXiv:1901.08839} (2019).
+\bibitem{KMS} N.~Keller, E.~Mossel and T.~Schlank, \emph{A note on the entropy/influence conjecture}, \href{https://arxiv.org/abs/1105.2651}{arXiv:1105.2651} (2011).
+\bibitem{KKLMS} E.~Kelman, G.~Kindler, N.~Lifshitz, D.~Minzer and M.~Safra, \emph{Towards a proof of the Fourier--entropy conjecture}, Geom. Funct. Anal. \textbf{30} (2020), 1097--1138. \href{https://arxiv.org/abs/1911.10579}{arXiv:1911.10579}.
+\bibitem{KS} G.~Kindler and S.~Safra, \emph{Noise-resistant Boolean functions are juntas}, manuscript, 2002; see also G.~Kindler, \emph{Property testing, PCP, and juntas}, Ph.D. thesis, Tel Aviv University, 2002.
+\bibitem{OD} R.~O'Donnell, \emph{Analysis of Boolean functions}, Cambridge University Press, 2014.
+\bibitem{OT} R.~O'Donnell and L.-Y.~Tan, \emph{A composition theorem for the Fourier entropy-influence conjecture}, \href{https://arxiv.org/abs/1304.1347}{arXiv:1304.1347} (2013).
+\bibitem{OWZ} R.~O'Donnell, J.~Wright and Y.~Zhou, \emph{The Fourier entropy-influence conjecture for certain classes of Boolean functions}, in: Automata, Languages and Programming (ICALP 2011), Lecture Notes in Comput. Sci. \textbf{6755}, Springer, 2011.
+\bibitem{Sh} G.~Shalev, \emph{On the Fourier entropy influence conjecture for extremal classes}, \href{https://arxiv.org/abs/1806.03646}{arXiv:1806.03646} (2018).
+\bibitem{S-degree} Y.~Shmalo, \emph{Explicit Fourier entropy--influence constants for Boolean functions of bounded degree}, preprint, 2026. \url{https://doi.org/10.5281/zenodo.24453739}.
+\bibitem{WWW} A.~Wan, J.~Wright and C.~Wu, \emph{Decision trees, protocols and the entropy-influence conjecture}, \href{https://arxiv.org/abs/1312.3003}{arXiv:1312.3003} (2013).
+\bibitem{MathBrainRepo} \raggedright Y.~Shmalo, \emph{Math research brain}, public description of the method, 2026, commit \texttt{1c676c4}. \url{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper} \raggedright Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}, \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}, commit \texttt{c21d1a2}.
+\bibitem{BrainFramework} \raggedright Y.~Shmalo, \emph{Brain Framework}, public description of the method, 2026, commit \texttt{f9dc6db}. \url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+\section*{Table of notation}\phantomsection\label{app:notation}
+\begingroup\small\pdflinkmargin=0pt\relax\setlength{\tabcolsep}{9pt}\renewcommand{\arraystretch}{2.0}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.39\linewidth}>{\raggedright\arraybackslash}p{0.07\linewidth}>{\raggedright\arraybackslash}p{0.11\linewidth}}
+Symbol & Meaning & Section & Defined in\\ \hline
+\endhead
+$[n]$, $\{-1,1\}^n$, $x$, $i$ & the coordinates; the discrete cube with the uniform measure; a point of it; a coordinate & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:fourier]{p.~\pageref*{par:fourier}}\\[4pt]
+$f$, $S$, $\chi_S$, $\hat f(S)$, $p_S$ & function on the cube; set of coordinates; Walsh character; Fourier coefficient; its square & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:fourier]{p.~\pageref*{par:fourier}}\\[4pt]
+$H(f)$, $I(f)$ & Fourier entropy and total influence & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:HI]{p.~\pageref*{par:HI}}\\[4pt]
+$k$, $W_k$ & a level; Fourier weight on it & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:level]{p.~\pageref*{par:level}}\\[4pt]
+$C$ & universal constant of the conjecture and of the open questions & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:conj]{p.~\pageref*{par:conj}}\\[4pt]
+$r$, $c_r$ & bound on the number of levels; the constant of the theorems & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:cr]{p.~\pageref*{par:cr}}\\[4pt]
+$e$ & the base of the natural logarithm & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[t:main]{p.~\pageref*{t:main}}\\[4pt]
+$t$ & integer at which the tail bound is read & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[t:tail]{p.~\pageref*{t:tail}}\\[4pt]
+$H_k$ & part of the entropy carried by level $k$ & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:Hk]{p.~\pageref*{par:Hk}}\\[4pt]
+$\mathcal K$ & set of high levels & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[c:top]{p.~\pageref*{c:top}}\\[4pt]
+$c(r)$ & any constants for which the tail bound holds & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[p:maj]{p.~\pageref*{p:maj}}\\[4pt]
+$d$, $k_1$, $K$ & degree; lowest occupied positive level; a second level above $k$ & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:rel]{p.~\pageref*{par:rel}}\\[4pt]
+$m$, $D_a$, $a$, $v$ & dimension in the example; support of a codeword of the simplex code; its label; a coordinate of the example & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:simplex]{p.~\pageref*{par:simplex}}\\[4pt]
+$E$, $y$, $A$, $B$, $\chi_{D_a}$ & indicator of the event in the example; its variables; the two further sets of coordinates & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:simplex]{p.~\pageref*{par:simplex}}\\[4pt]
+$D$, $K$, $K'$, $\ell$, $m$, $\operatorname{var}(f)$ & cutoff level, absolute constants, level, integer and variance in the quoted theorem of Kelman, Kindler, Lifshitz, Minzer and Safra & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:kklms]{p.~\pageref*{par:kklms}}\\[4pt]
+$\mathbb E$, $\|u\|$, $u$, $q$ & expectation on the cube or over random choices; mean square norm; a function; a denominator & \hyperref[s:round]{\S\ref*{s:round}} & \hyperref[par:DA]{p.~\pageref*{par:DA}}\\[4pt]
+$A$, $x^A$, $D_A$ & set of coordinates; point with these coordinates reversed; half the difference under this reversal & \hyperref[s:round]{\S\ref*{s:round}} & \hyperref[par:DA]{p.~\pageref*{par:DA}}\\[4pt]
+$A_j$, $\Delta$, $T$, $\hat u(S)$ & disjoint sets; product of their operators; the sets with one element in each, also called a box; coefficient of $u$ & \hyperref[s:round]{\S\ref*{s:round}} & \hyperref[par:Delta]{p.~\pageref*{par:Delta}}\\[4pt]
+$h$, $\hat h(S)$, $G$, $Q$, $\eta$, $W$, $\tau$ & low degree function and its Fourier coefficient; lattice valued function; lattice denominator; squared distance; weight of $h$ on level $k$; threshold & \hyperref[s:round]{\S\ref*{s:round}} & \hyperref[p:round]{p.~\pageref*{p:round}}\\[4pt]
+$m$, $u$, $v$, $s$ & mass of a box; block flips of $h$ and of $G$; spacing of the lattice of $v$ & \hyperref[s:round]{\S\ref*{s:round}} & \hyperref[par:mass]{p.~\pageref*{par:mass}}\\[4pt]
+$m'$, $m''$ & masses of the two parts of a split box & \hyperref[s:round]{\S\ref*{s:round}} & \hyperref[par:split]{p.~\pageref*{par:split}}\\[4pt]
+$\Lambda$, $Z$, $y$, $z_i$ & large coefficients; the points of the box they give; points of the box and their coordinates & \hyperref[s:round]{\S\ref*{s:round}} & \hyperref[par:colour]{p.~\pageref*{par:colour}}\\[4pt]
+$M$, $A_1,\dots,A_M$, $B$, $w(S)$, $\mathbb P$ & number of blocks; random blocks; sum of their operators; eigenvalue of the character; probability over the blocks & \hyperref[s:filter]{\S\ref*{s:filter}} & \hyperref[par:B]{p.~\pageref*{par:B}}\\[4pt]
+$U$, $P(z)$, $Q$ & levels to remove; polynomial removing them; its denominator & \hyperref[s:filter]{\S\ref*{s:filter}} & \hyperref[par:P]{p.~\pageref*{par:P}}\\[4pt]
+$g$ & an integer valued function & \hyperref[s:filter]{\S\ref*{s:filter}} & \hyperref[par:g]{p.~\pageref*{par:g}}\\[4pt]
+$h$ & $G$ below level $k$ together with $f$ on level $k$ & \hyperref[s:filter]{\S\ref*{s:filter}} & \hyperref[par:h]{p.~\pageref*{par:h}}\\[4pt]
+$R$, $R'$ & ends of an empty range of levels & \hyperref[s:filter]{\S\ref*{s:filter}} & \hyperref[l:err]{p.~\pageref*{l:err}}\\[4pt]
+$\ell$ & size of a set & \hyperref[s:filter]{\S\ref*{s:filter}} & \hyperref[par:ell]{p.~\pageref*{par:ell}}\\[4pt]
+$a$, $J_j$, $j$, $b$ & growth factor; disjoint intervals of levels; their index; exponent of the chosen cutoff & \hyperref[s:proofs]{\S\ref*{s:proofs}} & \hyperref[par:gap]{p.~\pageref*{par:gap}}\\[4pt]
+$\lambda$ & minus the logarithm to base two of a squared coefficient & \hyperref[s:proofs]{\S\ref*{s:proofs}} & \hyperref[par:lambda]{p.~\pageref*{par:lambda}}\\[4pt]
+$\mathrm{Maj}_n$, $\rho_k$, $\pi$ & majority function; limit of its weight on level $k$; the circle constant & \hyperref[s:maj]{\S\ref*{s:maj}} & \hyperref[par:maj]{p.~\pageref*{par:maj}}\\[4pt]
+$c$, $n$, $t$ & constant tested against majority; the dimension and the integer chosen there & \hyperref[s:maj]{\S\ref*{s:maj}} & \hyperref[par:maj]{p.~\pageref*{par:maj}}\\[4pt]
+$\varepsilon$ & a margin below the logarithmic rate & \hyperref[s:maj]{\S\ref*{s:maj}} & \hyperref[par:eps]{p.~\pageref*{par:eps}}\\[4pt]
+$q$, $C(r,q)$ & bias of the product measure; a constant depending on $r$ and $q$ & \hyperref[s:open]{\S\ref*{s:open}} & \hyperref[par:q]{p.~\pageref*{par:q}}\\[4pt]
+\end{longtable}
+\endgroup
+\end{document}
